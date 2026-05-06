@@ -1,0 +1,12 @@
+{
+  "name": "kds-tcp-bridge",
+  "version": "1.0.0",
+  "description": "TCP bridge: receives ESC/POS print jobs from Mews POS and forwards to KDS display",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

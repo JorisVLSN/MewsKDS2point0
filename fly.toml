@@ -1,0 +1,30 @@
+app = "kds-tcp-bridge"
+primary_region = "ams"  # Amsterdam — closest to Belgium
+
+[build]
+
+[env]
+  TCP_PORT = "9100"
+  STATION_NAME = "Kitchen"
+
+[http_service]
+  internal_port = 3000
+  force_https = false
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 9100
+
+  [[services.ports]]
+    port = 9100
+
+  [[services.tcp_checks]]
+    interval = "15s"
+    timeout = "2s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
